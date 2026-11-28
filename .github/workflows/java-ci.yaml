@@ -1,0 +1,24 @@
+name: Plain Java CI
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+jobs:
+  test:
+    name: compile-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile Java files
+        run: |
+          mkdir -p out
+          javac -d out src/Calculator.java src/CalculatorTest.java
+      - name: Run the two tests
+        run: java -cp out CalculatorTest
